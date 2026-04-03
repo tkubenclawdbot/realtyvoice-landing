@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RealtyVoice AI - Your 24/7 Real Estate Receptionist</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: #1a1a2e;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 80px 0 120px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(67, 97, 238, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: rgba(67, 97, 238, 0.2);
+            color: #a5b4fc;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 24px;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            color: #a5b4fc;
+            margin-bottom: 32px;
+            max-width: 550px;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 16px 32px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .btn-primary {
+            background: #4361ee;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #3651d4;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+        
+        .btn-secondary:hover {
+            border-color: white;
+        }
+        
+        /* Stats */
+        .stats {
+            display: flex;
+            gap: 48px;
+            margin-top: 64px;
+        }
+        
+        .stat {
+            text-align: left;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #4361ee;
+        }
+        
+        .stat-label {
+            color: #a5b4fc;
+            font-size: 14px;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 100px 0;
+            background: #f8fafc;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+        
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+        
+        .section-header p {
+            color: #64748b;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-4px);
+        }
+        
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #4361ee 0%, #7c3aed 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+        }
+        
+        .feature-card p {
+            color: #64748b;
+        }
+        
+        /* How It Works */
+        .how-it-works {
+            padding: 100px 0;
+        }
+        
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            gap: 48px;
+            flex-wrap: wrap;
+        }
+        
+        .step {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+        }
+        
+        .step-number {
+            width: 64px;
+            height: 64px;
+            background: #4361ee;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 auto 24px;
+        }
+        
+        .step h3 {
+            margin-bottom: 12px;
+        }
+        
+        .step p {
+            color: #64748b;
+        }
+        
+        /* Pricing */
+        .pricing {
+            padding: 100px 0;
+            background: #1a1a2e;
+            color: white;
+        }
+        
+        .pricing .section-header p {
+            color: #a5b4fc;
+        }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .pricing-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 40px 32px;
+            text-align: center;
+        }
+        
+        .pricing-card.featured {
+            background: linear-gradient(135deg, #4361ee 0%, #7c3aed 100%);
+            border: none;
+            transform: scale(1.05);
+        }
+        
+        .pricing-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+        
+        .pricing-card .price {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 16px 0;
+        }
+        
+        .pricing-card .price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .pricing-card ul {
+            list-style: none;
+            margin: 24px 0;
+            text-align: left;
+        }
+        
+        .pricing-card li {
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .pricing-card li::before {
+            content: '✓';
+            color: #4ade80;
+            font-weight: bold;
+        }
+        
+        .pricing-card.featured li::before {
+            color: white;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 0;
+            text-align: center;
+            background: linear-gradient(135deg, #4361ee 0%, #7c3aed 100%);
+            color: white;
+        }
+        
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+        
+        .cta-section p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 32px;
+        }
+        
+        .cta-section .btn-primary {
+            background: white;
+            color: #4361ee;
+        }
+        
+        /* Footer */
+        footer {
+            background: #0f0f1a;
+            color: #a5b4fc;
+            padding: 48px 0;
+            text-align: center;
+        }
+        
+        footer p {
+            font-size: 14px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 24px;
+            }
+            
+            .pricing-card.featured {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="badge">🏠 Built for Real Estate Professionals</span>
+                <h1>Never Miss Another Lead. Ever.</h1>
+                <p>RealtyVoice AI answers your calls 24/7, qualifies buyers, schedules showings, and captures seller leads — while you focus on closing deals.</p>
+                <div class="cta-buttons">
+                    <a href="#pricing" class="btn btn-primary">Start Free Trial</a>
+                    <a href="#demo" class="btn btn-secondary">🎧 Hear a Demo Call</a>
+                </div>
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-number">94%</div>
+                        <div class="stat-label">Cheaper than a human receptionist</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Always available, even at 2am</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">&lt;1min</div>
+                        <div class="stat-label">Setup time</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Built for Real Estate, Not Generic</h2>
+                <p>Unlike generic AI receptionists, RealtyVoice speaks your language — escrow, contingencies, pre-approval, and all.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🏡</div>
+                    <h3>Buyer Qualification</h3>
+                    <p>Automatically asks about budget, timeline, pre-approval status, and preferred neighborhoods. No tire-kickers wasting your time.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📅</div>
+                    <h3>Showing Scheduler</h3>
+                    <p>Syncs with your calendar to book property showings instantly. Sends confirmations and reminders to both you and the client.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Seller Lead Capture</h3>
+                    <p>Handles "What's my home worth?" calls with tact, captures property details, and schedules listing appointments.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔗</div>
+                    <h3>MLS Integration</h3>
+                    <p>Looks up property details in real-time. Can answer questions about price, beds, baths, and availability instantly.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>CRM Sync</h3>
+                    <p>Automatically logs calls and creates contacts in Follow Up Boss, kvCORE, LionDesk, and more.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Instant Summaries</h3>
+                    <p>Get a text and email summary of every call within seconds. Never be out of the loop.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2>Live in Under 60 Seconds</h2>
+                <p>No complex setup. No IT department needed. Just plug in and go.</p>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Sign Up</h3>
+                    <p>Create your account and choose your plan. Takes 30 seconds.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Customize</h3>
+                    <p>Add your business name, services, and preferences. Our AI learns your style.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Forward Calls</h3>
+                    <p>Forward your business line to your RealtyVoice number. That's it!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2>Simple, Transparent Pricing</h2>
+                <p>No hidden fees. No contracts. Cancel anytime.</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Starter</h3>
+                    <p>For solo agents</p>
+                    <div class="price">$149<span>/mo</span></div>
+                    <ul>
+                        <li>500 minutes included</li>
+                        <li>Buyer qualification</li>
+                        <li>Showing scheduling</li>
+                        <li>Call summaries</li>
+                        <li>Email support</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" style="width: 100%;">Start Free Trial</a>
+                </div>
+                <div class="pricing-card featured">
+                    <h3>Pro</h3>
+                    <p>Most popular</p>
+                    <div class="price">$299<span>/mo</span></div>
+                    <ul>
+                        <li>1,200 minutes included</li>
+                        <li>Everything in Starter</li>
+                        <li>CRM integration</li>
+                        <li>Custom greetings</li>
+                        <li>Priority support</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" style="width: 100%; background: white; color: #4361ee;">Start Free Trial</a>
+                </div>
+                <div class="pricing-card">
+                    <h3>Business</h3>
+                    <p>For teams & brokerages</p>
+                    <div class="price">$549<span>/mo</span></div>
+                    <ul>
+                        <li>3,000 minutes included</li>
+                        <li>Everything in Pro</li>
+                        <li>MLS integration</li>
+                        <li>Multiple agents</li>
+                        <li>Dedicated support</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" style="width: 100%;">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Stop Losing Leads to Voicemail</h2>
+            <p>Join 500+ real estate professionals who never miss a call.</p>
+            <a href="#" class="btn btn-primary">Start Your Free 14-Day Trial →</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2026 RealtyVoice AI. Built with ❤️ for real estate professionals.</p>
+        </div>
+    </footer>
+</body>
+</html>
